@@ -1,10 +1,30 @@
 import random
-low = 1
-high = 100
-random_guess = random.randint(1, 100)
-computer_guess = random.randint(1, 100)
+random_number = random.randint(1, 100)
 
-print(f"Answer {random_guess}")
-print(f"Computer guessed {computer_guess}")
-mid = (low + high) // 2
-print(mid)
+def comp():
+    low = 1
+    high = 100
+    attempts = 0
+    print(f"Answer: {random_number}")
+
+    while True:
+        attempts += 1
+        mid = (low + high) // 2
+        print(mid)
+
+        if random_number > mid:
+            print("Too low.")
+            low = mid + 1
+
+        elif random_number < mid:
+            print("Too high")
+            high = mid - 1
+
+        else:
+            print(f"Computer got the number {random_number} which is correct.")
+            print(f"Attempts: {attempts}")
+            break
+        
+        print(f"{low} - {high}")
+
+comp()
