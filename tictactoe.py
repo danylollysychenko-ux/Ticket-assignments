@@ -77,7 +77,7 @@ def computer_move(board, comp):
         if board[j] == comp:
             board[j] = 'O'
 
-def play_again():
+def play_game():
     board = intialize_board()
     while True:
         available = [cell for cell in board if isinstance(cell, int)]
@@ -99,4 +99,4 @@ def play_again():
             break
 
 if __name__ == "__main__":
-    play_again()
+    play_game()
